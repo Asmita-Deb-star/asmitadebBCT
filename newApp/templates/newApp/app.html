@@ -1,0 +1,47 @@
+{% extends 'website/layout.html' %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<div class="products-container">
+    <div class="products-header">
+        <h1>Our Products</h1>
+        <p>Discover our amazing collection of products</p>
+    </div>
+
+    {% if products %}
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="no-image">No Image</div>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <p class="product-description">{{ product.description|truncatewords:20 }}</p>
+                    <div class="product-footer">
+                        <span class="product-price">${{ product.price }}</span>
+                        <span class="product-status status-{{ product.status }}">{{ product.status }}</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="{% url 'newApp:product_detail' product.id %}" class="btn btn-primary">View Details</a>
+                        <button class="btn btn-secondary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-products">
+            <h2>No Products Available</h2>
+            <p>Check back later for new products!</p>
+        </div>
+    {% endif %}
+</div>
+
+<!-- product styles are now centralized in static/style.css -->
+{% endblock %}
